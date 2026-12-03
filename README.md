@@ -1,4 +1,72 @@
-# Termux:Widget
+# Termux:Widget Skin
+
+A maintained fork of [Termux:Widget](https://github.com/termux/termux-widget) with a nicer, configurable widget look. Maintained by [MakerLion 造物狮](https://www.makerlion.com).
+
+[中文说明](#中文说明)
+
+## What's different
+
+- **Nothing gets clipped any more**: the widget title and refresh button are inset so rounded launcher corners no longer cut them off (upstream issue [#10](https://github.com/termux/termux-widget/issues/10)).
+- **Theme-aware rounded background** that follows light and dark mode.
+- **Per-widget settings**: tap the widget title, or long-press the widget and choose *Settings*:
+  - background opacity
+  - background color: follow dark mode, white, black or wallpaper color
+  - text color: follow background, white text or black text
+- **One UI Home blur**: on Samsung phones the launcher's frosted-glass widget background works.
+- The refresh button uses the same color as the title.
+
+Everything else (shortcuts in `~/.shortcuts`, tasks, icons, dynamic shortcuts) works the same as upstream; see the original documentation below.
+
+## Install
+
+1. You need **Termux from GitHub** ([termux/termux-app releases](https://github.com/termux/termux-app/releases)). Termux and its plugins share one app identity, so the widget must be signed with the same key as your Termux. These builds use the same public test key as the Termux GitHub builds. **They do not work with Termux from F-Droid or Google Play.**
+2. Download the APK from [Releases](../../releases) and install it. If you already have the official GitHub build of Termux:Widget, this installs over it as an update (same package name `com.termux.widget`).
+
+## Build from source
+
+```
+./gradlew assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/`. Every push and pull request is built by GitHub Actions; publishing a release builds the APK and attaches it automatically.
+
+## Contributing
+
+Issues and pull requests are welcome. Pull requests are built by CI so you can download the APK from the run and test it.
+
+## License and credits
+
+GPLv3 only, same as upstream (see [LICENSE](LICENSE) and [LICENSE.md](LICENSE.md)). Based on [termux/termux-widget](https://github.com/termux/termux-widget) by the Termux developers. The changes were also offered upstream in [termux/termux-widget#175](https://github.com/termux/termux-widget/pull/175).
+
+## 中文说明
+
+这是 Termux:Widget（Termux 桌面小组件）的改进版，由[造物狮 MakerLion](https://www.makerlion.com)维护。
+
+**改了什么**
+
+- 标题和刷新按钮不再被桌面圆角裁掉（上游 issue [#10](https://github.com/termux/termux-widget/issues/10)）。
+- 圆角底板跟随深浅色模式。
+- 每个小组件单独设置：点小组件标题，或长按小组件选「设置」。
+  - 底板透明度
+  - 底色：跟随深色模式、白、黑、壁纸色
+  - 字色：跟随底色、白字、黑字
+- 三星 One UI 桌面的磨砂小组件背景可以用。
+- 刷新按钮颜色跟标题一致。
+
+其余用法（`~/.shortcuts` 里的脚本、任务、图标、动态快捷方式）和原版一样，见下面的原版说明。
+
+**安装**
+
+1. 只适用于 **GitHub 版 Termux**（[termux/termux-app 的 Releases](https://github.com/termux/termux-app/releases)）。Termux 和它的插件共用一个应用身份，小组件必须和你的 Termux 用同一把钥匙签名；这里的安装包用的是和 GitHub 版 Termux 一样的公开测试钥匙。**F-Droid 版、Google Play 版的 Termux 装不上。**
+2. 到 [Releases](../../releases) 下载 APK 安装。装过 GitHub 版官方小组件的，会直接覆盖升级（包名同为 `com.termux.widget`）。
+
+**参与**：欢迎提 issue 和 PR。每个 PR 都会自动编译，可以从构建结果里下载 APK 试用。
+
+**许可**：GPLv3，和上游相同。基于 Termux 开发者的 [termux/termux-widget](https://github.com/termux/termux-widget)；这些改动也已提交给上游（[#175](https://github.com/termux/termux-widget/pull/175)）。
+
+---
+
+## Original Termux:Widget documentation
 
 [![Build status](https://github.com/termux/termux-widget/workflows/Build/badge.svg)](https://github.com/termux/termux-widget/actions)
 [![Join the chat at https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg)](https://gitter.im/termux/termux)
